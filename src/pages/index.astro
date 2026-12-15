@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import profile from '../assets/profile.jpeg';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title="Marco Milano — msquared">
+  <div class="intro">
+    <Image
+      src={profile}
+      alt=""
+      width={80}
+      height={80}
+      densities={[1, 2]}
+      priority
+      class="avatar"
+    />
+    <h1 class="mono">Marco Milano</h1>
+  </div>
+  <p>
+    I teach computers to make accurate decisions at scale and I help businesses build reliable workflows. Pre-trained on cognitive science and philosophy, fine-tuned on a decade
+    of getting machine learning models into production: first as a data scientist, then as a
+    product manager.<br />
+    7/10 years in UK finance, where every prediction needs an explanation.<br />
+    Currently based in Italy, consulting independently on AI.
+  </p>
+  <p class="mono cta">
+    → <a href="/blog/">/msquared/blog</a> for writing on AI, product and society<br />
+    → <a href="/papers/">/msquared/papers</a> for where my attention is pointing<br />
+    → <a href="/about/">/msquared/about</a> for the full story
+  </p>
+
+  <h2 class="mono section">recent posts</h2>
+  <PostList posts={posts} />
+</BaseLayout>
+
+<style>
+  /* The name sits beside the avatar; the bio below stays full measure.
+     Margins don't collapse inside a flex container, so the h1's own
+     margins are zeroed and the rhythm is set on the wrapper instead. */
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .intro h1 {
+    margin: 0;
+  }
+
+  .avatar {
+    /* global.css sets `img { height: auto }`, which would override the
+       height attribute and render a 0.5px-flattened ellipse. Pin both
+       axes so the circle is round and object-fit does the cropping. */
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  .cta {
+    font-size: 0.95rem;
+    line-height: 2.1;
+  }
+
+  .section {
+    margin-top: 3rem;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+  }
+</style>

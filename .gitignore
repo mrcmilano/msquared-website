@@ -1,0 +1,33 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# environment variables
+.env
+.env.production
+
+# macOS
+.DS_Store
+
+# local source material
+docs/
+
+# project instructions for Claude
+CLAUDE.md
+
+# Editor swap files
+*.swp
+
+# Claude Code local config and state
+.claude/
+
+# local notes and drafts
+TODO.md
+drafts/
+
+# Kilo Code local state
+.kilo/

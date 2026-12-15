@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { timeline } from '../data/timeline';
+---
+
+<BaseLayout title="About — Marco Milano">
+  <h1 class="mono">/msquared/<wbr />about</h1>
+
+  <section>
+    <h2 class="mono">~timeline</h2>
+    <ol class="timeline">
+      {
+        timeline.map((entry) => (
+          <li class:list={{ current: entry.years.endsWith('— now') }}>
+            <p class="years mono">{entry.years}</p>
+            <h3>
+              {entry.title}
+              {entry.org && <span class="org"> — {entry.org}</span>}
+              {entry.location && <span class="loc"> ({entry.location})</span>}
+            </h3>
+            {entry.summary && <p class="summary" set:html={entry.summary} />}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section>
+    <h2 class="mono">~after-hours</h2>
+    <p><em>Coming soon — things I do when I'm not running the Voight-Kampff test.</em></p>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  section h2 {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-top: 2.5rem;
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 2px solid var(--accent-soft);
+  }
+
+  .timeline li {
+    position: relative;
+    padding: 0 0 2rem 1.5rem;
+  }
+
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -0.4rem;
+    top: 0.45rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+
+  .timeline li.current::before {
+    animation: pulse 2.5s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 var(--accent-soft);
+    }
+    70% {
+      box-shadow: 0 0 0 0.6rem transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline li.current::before {
+      animation: none;
+    }
+  }
+
+  .years {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .timeline h3 {
+    margin: 0.2rem 0 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  .org {
+    color: var(--accent);
+  }
+
+  .loc {
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .summary {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  /* The current entry stands in for a separate "now" section: full-colour summary. */
+  .current .summary {
+    color: var(--text);
+  }
+</style>

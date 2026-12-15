@@ -1,0 +1,85 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header>
+  <nav>
+    <a class="masthead" href="/">msquared:~$</a>
+    <div class="links">
+      <a href="/blog/"><span class="prefix">/msquared</span>/blog</a>
+      <a href="/papers/"><span class="prefix">/msquared</span>/papers</a>
+      <a href="/about/"><span class="prefix">/msquared</span>/about</a>
+      <ThemeToggle />
+    </div>
+  </nav>
+</header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+  }
+
+  .masthead {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .masthead:hover {
+    color: var(--accent);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .links a {
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+  }
+
+  /* Breakpoints are in em, not px, so they follow the user's browser font size.
+     The masthead already carries the name, so drop the /msquared prefix on
+     narrow screens; the links then fit on one line next to it. */
+  @media (max-width: 44em) {
+    .prefix {
+      display: none;
+    }
+
+    .links {
+      gap: 1rem;
+    }
+  }
+
+  /* Small phones: not enough room beside the masthead, so give it its own row. */
+  @media (max-width: 26em) {
+    nav {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .links {
+      justify-content: flex-start;
+    }
+  }
+</style>

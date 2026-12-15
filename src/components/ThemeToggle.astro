@@ -1,0 +1,32 @@
+<button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◑</button>
+
+<script>
+  const button = document.getElementById('theme-toggle');
+  button?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const current =
+      root.dataset.theme ??
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+</script>
+
+<style>
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 1.1rem;
+    padding: 0;
+    line-height: 1;
+  }
+
+  button:hover {
+    color: var(--accent);
+  }
+</style>

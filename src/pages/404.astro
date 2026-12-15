@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — msquared" description="Page not found." noindex>
+  <h1 class="mono">404</h1>
+
+  <pre class="terminal"><code><span class="prompt">msquared:~$</span> infer --prompt "GET <span id="missing-path" class="path">/the/page/you/wanted</span>"
+<span class="muted">&gt; retrieving context…        0 documents</span>
+<span class="muted">&gt; generating answer…</span>
+<span class="err">error:</span> hallucination detected. This page does not exist.
+<span class="muted">confidence: 0.00   temperature: 1.0</span>
+<span class="muted">nearest neighbours: /blog/ · /papers/ · /about/</span></code></pre>
+
+  <p class="mono cta">
+    → <a href="/blog/">/msquared/blog</a> for writing on AI, product and society<br />
+    → <a href="/papers/">/msquared/papers</a> for where my attention is pointing<br />
+    → <a href="/about/">/msquared/about</a> for the full story<br />
+    → <a href="/">/msquared</a> to start over
+  </p>
+</BaseLayout>
+
+<script is:inline>
+  // Echo the requested path into the terminal. Progressive enhancement: the
+  // markup already reads correctly without JS. Only location.pathname is used
+  // (never the query or hash), it is reduced to a path-safe allowlist so a
+  // crafted link can't make the site display long messages (repeated slashes
+  // are collapsed, digit runs of 4+ even with -._ separators, such as phone
+  // numbers, are masked, and the result is capped at 40 chars). Short
+  // letter-only phrases can still be shown: an accepted, low residual risk.
+  // It is written with textContent so it can never be parsed as markup.
+  try {
+    var el = document.getElementById('missing-path');
+    if (el) {
+      var p;
+      try { p = decodeURIComponent(location.pathname); } catch (e) { p = location.pathname; }
+      p = p.replace(/[^A-Za-z0-9\/_.\-]/g, '')
+        .replace(/\/{2,}/g, '/')
+        .replace(/\d(?:[-._]?\d){3,}/g, '…')
+        .slice(0, 40);
+      if (p) el.textContent = p;
+    }
+  } catch (e) {}
+</script>
+
+<style>
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  .terminal {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  /* Let the terminal wrap long echoed paths instead of scrolling the page. */
+  .terminal code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .prompt {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .muted {
+    color: var(--text-muted);
+  }
+
+  .err {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .cta {
+    font-size: 0.95rem;
+    line-height: 2.1;
+  }
+</style>
