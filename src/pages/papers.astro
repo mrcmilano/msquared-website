@@ -83,9 +83,13 @@ const stars = (n: number) => '●'.repeat(n) + '○'.repeat(5 - n);
             {p.tags && p.tags.length > 0 && (
               <p class="tags mono">
                 {p.tags.map((t) => (
-                  <a class="tag" href={`/papers/?tag=${t}`} data-tag={t}>
-                    #{t}
-                  </a>
+                  <>
+                    <a class="tag" href={`/papers/?tag=${t}`} data-tag={t}>
+                      #{t}
+                    </a>
+                    {/* Astro 7 strips whitespace between elements; keep the space so tags wrap and gap as before. */}
+                    {' '}
+                  </>
                 ))}
               </p>
             )}
