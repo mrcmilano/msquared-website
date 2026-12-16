@@ -4,7 +4,7 @@ Source for [marcomilano.dev](https://marcomilano.dev): a personal site to share 
 
 ## Stack
 
-- [Astro 5](https://astro.build) static site; posts are Markdown files with a typed
+- [Astro 7](https://astro.build) static site; posts are Markdown files with a typed
   frontmatter schema (`src/content.config.ts`).
 - No client-side framework. JavaScript is limited to small inline scripts (theme toggle,
   papers list filtering, 404 page).
