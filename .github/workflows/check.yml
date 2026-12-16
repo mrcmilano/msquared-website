@@ -1,0 +1,30 @@
+name: Check
+
+# Typecheck and build every pull request before it can reach main. Nothing is deployed here.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Same action and Node version as the deploy build, so a green check means the deploy
+      # build will work too.
+      - name: Typecheck and build
+        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
+        with:
+          node-version: 26
+          build-cmd: npm run check && npm run build
