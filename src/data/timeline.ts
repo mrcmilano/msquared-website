@@ -14,16 +14,14 @@ export const timeline: TimelineEntry[] = [
     title: 'AI consultant',
     org: 'Self-employed',
     location: 'Italy',
-    summary:
-      'Hands-on with agentic systems: AI transformation advisory for SMEs and independent professionals, ' +
-      'agentic workflows for journalistic work, and a local-first agentic RAG system for legal practitioners ' +
-      '(open-source release planned for Q1 2027).',
+    summary: 'Agents, RAG and the occasional reality check.',
   },
   {
     years: '2024 — 2025',
     title: 'Career break',
     org: '',
     location: '',
+    summary: 'Life, without the 9-5.',
   },
   {
     years: '2023 — 2024',
@@ -31,18 +29,14 @@ export const timeline: TimelineEntry[] = [
     org: 'Visa',
     location: 'UK',
     summary:
-      'Product manager for the AI scoring model in <a href="https://corporate.visa.com/en/products/visa-protect-a2a-payments.html">Visa Protect for A2A</a>, ' +
-      'Visa\'s first global fraud-detection solution for real-time payments. Took it from MVP ' +
-      'to live scoring on Argentina\'s real-time payments network in 9 months.',
+      'Teaching AI to catch fraud on <a href="https://corporate.visa.com/en/products/visa-protect-a2a-payments.html">real-time payment networks</a>.',
   },
   {
     years: '2019 — 2022',
     title: 'Senior data science manager',
     org: 'NewDay',
     location: 'UK',
-    summary:
-      'Product owner for credit risk and fraud detection models. Managed the migration from legacy scorecards ' +
-      'to cloud-based machine learning models.',
+    summary: 'Training machines to make accurate credit decisions at scale.',
   },
   {
     years: '2017 — 2019',
@@ -50,31 +44,30 @@ export const timeline: TimelineEntry[] = [
     org: 'Deloitte',
     location: 'UK',
     summary:
-      'Built NLP models for regulatory compliance monitoring, then managed the NLP R&D team behind ' +
-      '<a href="https://aws.amazon.com/blogs/apn/unlocking-the-value-of-your-contact-center-data-with-truevoice-speech-analytics-from-deloitte/">TrueVoice</a>.',
+      'Automating financial compliance with ML and ' +
+      '<a href="https://aws.amazon.com/blogs/apn/unlocking-the-value-of-your-contact-center-data-with-truevoice-speech-analytics-from-deloitte/">NLP</a>.',
   },
   {
     years: '2016 — 2017',
     title: 'Data scientist',
     org: 'Pirelli',
     location: 'Italy',
-    summary:
-      'Built the ETL pipelines for demand forecasting and real-time analytics across 150 markets, ' +
-      'and prototyped predictive-maintenance algorithms for factory-floor alerts.',
+    summary: 'Predicting how many tyres the world needs, and how to avoid factory waste.',
   },
   {
     years: '2014 — 2015',
     title: 'Early career',
     org: '',
     location: 'Italy',
-    summary: 'Data scientist at KPI6, a social media analytics platform; before that, freelance web developer.',
+    summary: 'Start-up life at KPI6, sifting through social media with ML; before that, freelance web developer.',
   },
   {
     years: '2011 — 2014',
-    title: 'Doctoral programme, computational behavioural psychology',
+    title: 'PhD student, computational behavioural psychology',
     org: 'University of Trento / Fondazione Bruno Kessler',
     location: 'Italy',
     summary:
+      'Three years of research and sleep deprivation. Left without writing up the thesis. ' +
       'Preceded by an MSc in Cognitive Science and a BA in Philosophy of Science.',
   },
 ];
