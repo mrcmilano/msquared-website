@@ -63,10 +63,11 @@ export const timeline: TimelineEntry[] = [
   },
   {
     years: '2011 — 2014',
-    title: 'Doctoral programme, computational behavioural psychology',
+    title: 'PhD student, computational behavioural psychology',
     org: 'University of Trento / Fondazione Bruno Kessler',
     location: 'Italy',
     summary:
+      'Three years of research and sleep deprivation. Left without writing up the thesis. ' +
       'Preceded by an MSc in Cognitive Science and a BA in Philosophy of Science.',
   },
 ];
