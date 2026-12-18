@@ -9,3 +9,19 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+
+  # Monthly npm check: one grouped pull request for minor and patch updates. Major versions
+  # arrive as separate pull requests, so one that needs code changes cannot block the rest.
+  # A new release waits a week before it is proposed. Security updates are not delayed.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "build(deps)"
+    groups:
+      npm:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
